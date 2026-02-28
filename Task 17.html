@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Employee</title>
+    </head>
+    <style>
+            label{
+                background-color: blueviolet;
+                color: bisque;
+            }
+            button{
+                background-color: aquamarine;
+            }
+    </style>
+    <body>
+        <label for="name">Name : </label>
+        <input id="name" type="text" placeholder="Enter you name"><br><br>
+        <label for="age">Age : </label>
+        <input id="age" type="number" placeholder="Enter your age"><br><br>
+        <label>Designation : </label>
+        <select>
+            <option>Software Engineer</option>
+            <option>Team Lead</option>
+            <option>UX Designer</option>
+            <option>Fresher</option>
+            <option>Project Manager</option>
+        </select>
+        <br><br>
+        <button value="Submit" onclick="submit()">Submit</button><br><br>
+        <ul id="dataList"></ul>
+    </body>
+    <script>
+        function submit(){
+                
+    const name = document.getElementById('name').value;
+    const age = document.getElementById('age').value;
+    const designation = document.getElementById('designation').value;
+
+    if (name === "" || age === "" || designation === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    const li = document.createElement('li');
+
+    li.textContent = `Name: ${name}, Age: ${age}, Designation: ${designation}`;
+
+    document.getElementById('dataList').appendChild(li);
+
+
+    document.getElementById('name').value = '';
+    document.getElementById('age').value = '';
+    document.getElementById('designation').value = '';
+}
+    </script>
+</html>
